@@ -3,5 +3,5 @@ and the other sites yt-dlp reads. Start it with `video-download-api`, or put `ap
 
 from .server import Settings, app
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 __all__ = ["Settings", "app", "__version__"]
