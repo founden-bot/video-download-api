@@ -19,7 +19,8 @@ Or without Docker: `pip install video-download-api`, then `video-download-api`. 
 - **Works on a cloud server too.** YouTube, and at times TikTok and Instagram, turn away the addresses of cloud servers ("Sign in
   to confirm you're not a bot"), which is where most projects like this one stop working. With a key, the videos they refuse come
   through [Suprsonic's API](https://suprsonic.ai/apis/video-download?utm_source=video-download-api&utm_medium=readme), and your
-  app notices nothing.
+  app notices nothing. What player clients, impersonation and PO tokens get on a cloud machine is
+  [tested every Monday](https://github.com/founden-bot/yt-dlp-fixes-tested).
 - **Made to stand on the internet.** A token on every request, only sites it knows and never an address in your own network,
   files dropped after an hour, a cap on what it may spend in a day.
 
