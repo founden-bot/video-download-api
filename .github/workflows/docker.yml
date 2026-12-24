@@ -1,0 +1,66 @@
+name: Docker image
+
+# ghcr.io/founden-bot/video-download-api: the newest yt-dlp every morning, for amd64 and arm64.
+
+on:
+  push:
+    branches: [main]
+    paths: [Dockerfile, "video_download_api/**", pyproject.toml, .github/workflows/docker.yml]
+  schedule:
+    - cron: "50 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE: ghcr.io/founden-bot/video-download-api
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      # Started and asked on this machine first: an image that does not deliver a file is never pushed. The machine is a
+      # cloud server, so a run started by hand or by a change also says what the sites give it alone and with a key. The
+      # morning's run has no key and spends nothing: it asks for a film of the Internet Archive.
+      - run: |
+          docker build -q -t tried .
+          docker run -d --name alone -p 8001:8000 -e API_TOKEN=secret tried
+          docker run -d --name helped -p 8002:8000 -e API_TOKEN=secret -e SUPRSONIC_API_KEY tried
+          for port in 8001 8002; do curl -s --retry 30 --retry-all-errors --retry-delay 1 "http://localhost:$port/health"; echo; done
+          test "$(curl -s -o /dev/null -w '%{http_code}' 'http://localhost:8002/download?url=https://youtu.be/jNQXAC9IVRw')" = 401
+          curl -s --fail-with-body -o film -H "Authorization: Bearer secret" "http://localhost:8001/download?url=https://archive.org/details/lstrike&quality=360" || { cat film; exit 1; }
+          du -h film
+          if [ -z "$SUPRSONIC_API_KEY" ]; then exit 0; fi
+          { echo "| Video | This server alone | With a key |"; echo "|---|---|---|"; } > table.md
+          got=0
+          for link in "https://www.youtube.com/watch?v=jNQXAC9IVRw" "https://www.youtube.com/watch?v=aqz-KE-bpKQ" "https://www.youtube.com/shorts/k5Z7sFwFF7Q" "https://www.tiktok.com/@scout2015/video/6718335390845095173"; do
+            row="| $link"
+            for port in 8001 8002; do
+              code=$(curl -s -o file -D headers -w '%{http_code}' -H "Authorization: Bearer secret" "http://localhost:$port/download?url=$link&quality=720")
+              if [ "$code" = 200 ]; then
+                row="$row | $(du -h file | cut -f1), $(tr -d '\r' < headers | sed -n 's/^x-credits-used: //p') credits"
+                if [ $port = 8002 ]; then got=$((got + 1)); fi
+              else row="$row | $code $(python3 -c 'import json; print(json.load(open("file"))["detail"]["message"][:110])')"; fi
+            done
+            echo "$row |" >> table.md
+          done
+          cat table.md | tee -a "$GITHUB_STEP_SUMMARY"
+          test $got -ge 3
+        env:
+          SUPRSONIC_API_KEY: ${{ github.event_name != 'schedule' && secrets.SUPRSONIC_API_KEY || '' }}
+      - run: >
+          docker buildx build --push --platform linux/amd64,linux/arm64
+          --label org.opencontainers.image.source=https://github.com/founden-bot/video-download-api
+          --label "org.opencontainers.image.description=A video download API to run yourself: send a link, get the MP4 or MP3. YouTube, TikTok, Instagram, Facebook and X"
+          --label org.opencontainers.image.licenses=MIT
+          -t $IMAGE:latest -t $IMAGE:$(date -u +%Y.%m.%d) .

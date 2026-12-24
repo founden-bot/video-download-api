@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: video-download-api
+    runtime: image
+    image:
+      url: ghcr.io/founden-bot/video-download-api:latest
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: API_TOKEN
+        generateValue: true
+      - key: SUPRSONIC_API_KEY # for the videos a site refuses to a cloud server: https://suprsonic.ai/get-api-key
+        sync: false

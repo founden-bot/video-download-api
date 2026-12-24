@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "video-download-api"
+version = "0.1.1"
+description = "A video download API to run yourself: send a link, get the MP4 or MP3. YouTube, Shorts, TikTok, Instagram Reels, Facebook and X, free through yt-dlp, and also on cloud servers YouTube blocks."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Suprsonic", email = "support@suprsonic.ai" }]
+keywords = ["video-download-api", "youtube-download-api", "youtube-video-download-api", "youtube-to-mp3-api", "tiktok-download-api", "instagram-reels-download-api", "facebook-video-download-api", "twitter-video-download-api", "yt-dlp-api", "yt-dlp-server", "self-hosted", "rest-api", "docker", "fastapi"]
+classifiers = [
+    "Environment :: Web Environment",
+    "Framework :: FastAPI",
+    "Intended Audience :: Developers",
+    "Topic :: Multimedia :: Video",
+    "Programming Language :: Python :: 3",
+]
+dependencies = [
+    "bulk-video-downloader>=0.1.1",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+]
+
+[project.scripts]
+video-download-api = "video_download_api.server:main"
+
+[project.urls]
+Homepage = "https://suprsonic.ai/apis/video-download?utm_source=video-download-api&utm_medium=pypi"
+Pricing = "https://suprsonic.ai/plans?utm_source=video-download-api&utm_medium=pypi"
+Source = "https://github.com/founden-bot/video-download-api"
+Issues = "https://github.com/founden-bot/video-download-api/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["video_download_api"]
+
+[tool.hatch.build.targets.sdist]
+include = ["video_download_api/", "tests/", "README.md", "LICENSE"]

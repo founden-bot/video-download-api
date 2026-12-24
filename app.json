@@ -1,0 +1,11 @@
+{
+  "name": "video-download-api",
+  "env": {
+    "API_TOKEN": { "description": "What a request has to send", "generator": "secret" },
+    "SUPRSONIC_API_KEY": {
+      "description": "For the videos a site refuses to a cloud server (suprsonic.ai/get-api-key, 25 free credits)",
+      "required": false
+    }
+  },
+  "options": { "allow-unauthenticated": true, "memory": "1Gi", "port": 8000 }
+}
