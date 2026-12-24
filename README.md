@@ -1,6 +1,6 @@
 # Video download API
 
-A video download API to run yourself. Send a link, get the file: YouTube, YouTube Shorts, TikTok, Instagram Reels, Facebook,
+A video download API to run yourself. Send a URL, get the file: YouTube, YouTube Shorts, TikTok, Instagram Reels, Facebook,
 X (Twitter), Vimeo and the [other sites yt-dlp reads](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md), as MP4,
 MP3 or M4A.
 
@@ -123,7 +123,22 @@ All from the environment.
 Rather not run a server at all? `POST https://suprsonic.ai/v1/video/download` with the same key takes the same `url`, `format` and
 `quality`, and answers with a link to the file ([reference](https://suprsonic.ai/apis/video-download?utm_source=video-download-api&utm_medium=readme)).
 
-<!-- measured -->
+## On a server YouTube blocks
+
+The same ten videos on one of GitHub's cloud machines, from their sites alone and with a key, on 24 December 2026
+([the run](https://github.com/founden-bot/bulk-video-downloader/actions/workflows/measure.yml), with the downloader inside this
+server):
+
+| Video | From its site alone | With a key |
+|---|---|---|
+| YouTube `jNQXAC9IVRw` | Sign in to confirm you're not a bot | 0.6 MB, 3 credits |
+| YouTube `9bZkp7q19f0` (4 minutes, 1080p) | Sign in to confirm you're not a bot | 106.8 MB, 3 credits |
+| YouTube `aqz-KE-bpKQ` (10 minutes, 1080p) | Sign in to confirm you're not a bot | 279.5 MB, 3 credits |
+| YouTube `dQw4w9WgXcQ` | 80.5 MB, free | 80.5 MB, free |
+| 4 YouTube Shorts | Sign in to confirm you're not a bot | 16.0 to 37.3 MB each, 3 credits each |
+| A TikTok video | 1.5 MB, free | 1.5 MB, free |
+| An Instagram Reel | 22.2 MB, free | 22.2 MB, free |
+| **Together** | **3 of 10** | **10 of 10, 21 credits** |
 
 ## Good to know
 

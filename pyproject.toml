@@ -20,7 +20,7 @@ classifiers = [
     "Programming Language :: Python :: 3",
 ]
 dependencies = [
-    "bulk-video-downloader>=0.1.1",
+    "bulk-video-downloader>=0.1.2",
     "fastapi>=0.115",
     "uvicorn>=0.30",
 ]
