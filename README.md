@@ -2,7 +2,7 @@
 
 A video download API to run yourself. Send a URL, get the file: YouTube, YouTube Shorts, TikTok, Instagram Reels, Facebook,
 X (Twitter), Vimeo and the [other sites yt-dlp reads](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md), as MP4,
-MP3 or M4A.
+MP3 or M4A. It is a REST API around yt-dlp: FastAPI, in a Docker image, with a token, a queue and a page to try it on.
 
 ```bash
 docker run --rm -p 8000:8000 -e API_TOKEN=secret ghcr.io/founden-bot/video-download-api
@@ -28,8 +28,8 @@ Or without Docker: `pip install video-download-api`, then `video-download-api`. 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/founden-bot/video-download-api)
 [![Run on Google Cloud](https://deploy.cloud.run/button.svg)](https://deploy.cloud.run/?git_repo=https://github.com/founden-bot/video-download-api.git)
 
-Any host that runs a container takes `ghcr.io/founden-bot/video-download-api` (amd64 and arm64, rebuilt every morning with the
-newest yt-dlp). It listens on `PORT`, 8000 when that is not set. With Compose:
+Any host that runs a container takes `ghcr.io/founden-bot/video-download-api`, or the same image from Docker Hub,
+`suprsonicai/yt-dlp-api` (amd64 and arm64, rebuilt every morning with the newest yt-dlp). It listens on `PORT`, 8000 when that is not set. With Compose:
 
 ```yaml
 services:
