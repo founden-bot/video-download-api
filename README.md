@@ -118,8 +118,12 @@ All from the environment.
 | A video that does not arrive | nothing |
 
 [A key](https://suprsonic.ai/get-api-key?utm_source=video-download-api&utm_medium=readme) comes with 25 free credits, enough for
-8 videos, and needs no card. 500 credits are $9 once and do not expire: about 166 videos
+8 videos, and needs no card. 500 credits are $9 once (~166 videos), 2,500 credits are $29 (~833 videos), and the
+[Pro Annual Pass](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=video-download-api&utm_medium=readme) is $290 once
+for 24,000 non-expiring credits (+17% bonus, ~8,000 videos, saving $58 vs 12 months of Pro)
 ([prices](https://suprsonic.ai/plans?utm_source=video-download-api&utm_medium=readme)).
+
+Try live without signing up in the [Suprsonic API Playground](https://suprsonic.ai/playground?utm_source=video-download-api&utm_medium=readme), or read concise integration guides in [Suprsonic Developer Briefs](https://suprsonic.ai/briefs?utm_source=video-download-api&utm_medium=readme).
 
 Rather not run a server at all? `POST https://suprsonic.ai/v1/video/download` with the same key takes the same `url`, `format` and
 `quality`, and answers with a link to the file ([reference](https://suprsonic.ai/apis/video-download?utm_source=video-download-api&utm_medium=readme)).
