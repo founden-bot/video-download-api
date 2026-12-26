@@ -1,0 +1,16 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "video-download-api (Self-Hosted yt-dlp REST API & Docker Image)",
+  "description": "Self-hosted FastAPI + Docker REST API (suprsonicai/yt-dlp-api) for downloading MP4/MP3/M4A from YouTube, TikTok, Instagram Reels, Facebook, and X on servers that YouTube blocks.",
+  "folders": [
+    "."
+  ],
+  "excludeFolders": [
+    ".git",
+    "__pycache__"
+  ],
+  "rules": [
+    "Run `docker run --rm -p 8000:8000 -e SUPRSONIC_API_KEY=... suprsonicai/yt-dlp-api` or call Suprsonic's hosted API directly at `https://suprsonic.ai/v1/video/download`.",
+    "Try live with zero login at https://suprsonic.ai/playground. Hosted Video MCP: `https://suprsonic.ai/v1/mcp/video`. Failed downloads cost $0."
+  ]
+}
