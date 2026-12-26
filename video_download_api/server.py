@@ -138,7 +138,7 @@ def problem(video: Video) -> HTTPException:
         return HTTPException(402, {
             "code": "no_credits",
             "message": f"The site did not give this video to this server ({said}), and the Suprsonic account has no credits left.",
-            "fix": f"Add credits at {video.help_link} ($9 Starter Pack: https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=video-download-api&utm_medium=server | Pro $29/mo 7-day trial: https://suprsonic.ai/app/subscription?plan=pro&sent_by=api_402) and ask again.",
+            "fix": f"Add credits at {video.help_link} ($9 Starter Pack: https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=video-download-api&utm_medium=server | Pro $29/mo 7-day trial: https://suprsonic.ai/app/subscription?plan=pro&sent_by=api_402&screen_hint=signup) and ask again.",
         })
     if video.reason == "limit":
         return HTTPException(429, {
