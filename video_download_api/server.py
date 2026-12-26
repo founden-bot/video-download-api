@@ -22,7 +22,7 @@ from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, HttpUrl
 
-KEY_PAGE = "https://suprsonic.ai/get-api-key?utm_source=video-download-api&utm_medium=server"
+KEY_PAGE = "https://suprsonic.ai/get-api-key?starter=video_download&lang=docker&utm_source=video-download-api&utm_medium=server"
 # Only sites yt-dlp has an extractor for. Its general one opens any address, the server's own network included.
 SITES = ["default", "-generic"]
 
@@ -138,7 +138,7 @@ def problem(video: Video) -> HTTPException:
         return HTTPException(402, {
             "code": "no_credits",
             "message": f"The site did not give this video to this server ({said}), and the Suprsonic account has no credits left.",
-            "fix": f"Add credits at {video.help_link} and ask again.",
+            "fix": f"Add credits at {video.help_link} ($9 Starter Pack: https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=video-download-api&utm_medium=server | Pro $29/mo 7-day trial: https://suprsonic.ai/app/subscription?plan=pro&sent_by=api_402) and ask again.",
         })
     if video.reason == "limit":
         return HTTPException(429, {
