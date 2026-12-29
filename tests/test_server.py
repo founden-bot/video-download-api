@@ -51,6 +51,18 @@ def test_one_request_gives_the_file(fetch, tmp_path):
     assert options["sites"] == ["default", "-generic"] and options["via"].startswith("video-download-api/")
 
 
+def test_google_cloud_run_gets_the_file_in_pieces(fetch, tmp_path, monkeypatch):
+    """It refuses an answer over 32 MiB whose length is said first (its quotas page, 29 December 2026)."""
+    with client(fetch, tmp_path) as api:
+        usual = api.get("/download", params={"url": LINK})
+        monkeypatch.setenv("K_SERVICE", "video-download-api")
+        there = api.get("/download", params={"url": LINK})
+    assert usual.headers["content-length"] == "5" and "content-length" not in there.headers
+    assert there.status_code == 200 and there.content == b"video"
+    for name in ("content-type", "content-disposition", "x-video-source", "x-credits-used"):
+        assert there.headers[name] == usual.headers[name]
+
+
 def test_the_same_request_is_downloaded_once(fetch, tmp_path):
     with client(fetch, tmp_path) as api:
         for _ in range(3):

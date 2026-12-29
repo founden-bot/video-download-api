@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "video-download-api"
-version = "0.1.4"
+version = "0.1.5"
 description = "A video download API to run yourself: send a link, get the MP4 or MP3. YouTube, Shorts, TikTok, Instagram Reels, Facebook and X, free through yt-dlp, and also on cloud servers YouTube blocks."
 readme = "README.md"
 license = "MIT"

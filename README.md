@@ -42,6 +42,10 @@ services:
       SUPRSONIC_API_KEY: ${SUPRSONIC_API_KEY}
 ```
 
+What each host allows and holds you to: [a yt-dlp API on Render, Cloud Run and Railway](https://suprsonic.ai/articles/yt-dlp-api-docker-render-railway?utm_source=video-download-api&utm_medium=readme).
+In short: Railway's staff do not allow yt-dlp there. Render's free plan runs it, and sleeps after 15 minutes. On Cloud Run ask with
+`GET /download`, since a job started with `POST /jobs` stands still there once it is answered.
+
 ## Requests
 
 | | |

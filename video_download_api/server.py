@@ -7,7 +7,7 @@ import socket
 import tempfile
 import threading
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from concurrent.futures import Future, ThreadPoolExecutor
 from concurrent.futures import TimeoutError as StillRunning
 from contextlib import asynccontextmanager
@@ -18,7 +18,7 @@ from typing import Annotated, Literal
 import yt_dlp
 from bulk_video_downloader import Budget, Video, fetch
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
-from fastapi.responses import FileResponse, RedirectResponse
+from fastapi.responses import FileResponse, RedirectResponse, Response, StreamingResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, HttpUrl
 
@@ -37,6 +37,12 @@ def _is_public(host: str) -> bool:
     except OSError:
         return True  # nothing by this name: the download says so
     return all(ipaddress.ip_address(address).is_global for address in found)
+
+
+def _pieces(path: Path) -> Iterator[bytes]:
+    with open(path, "rb") as file:
+        while piece := file.read(1 << 20):
+            yield piece
 
 
 def _number(name: str, usual: int | None) -> int | None:
@@ -138,7 +144,7 @@ def problem(video: Video) -> HTTPException:
         return HTTPException(402, {
             "code": "no_credits",
             "message": f"The site did not give this video to this server ({said}), and the Suprsonic account has no credits left.",
-            "fix": f"Add credits at {video.help_link} ($9 Starter Pack: https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=video-download-api&utm_medium=server | Pro $29/mo 7-day trial: https://suprsonic.ai/app/subscription?plan=pro&sent_by=api_402&screen_hint=signup) and ask again.",
+            "fix": f"Add credits at {video.help_link} and ask again.",
         })
     if video.reason == "limit":
         return HTTPException(429, {
@@ -191,10 +197,15 @@ def app(settings: Settings | None = None, *, fetch: Callable[..., Video] = fetch
                 "files": [str(request.url_for("file", id=job.id, number=number)) for number in range(len(video.files))],
                 "kept_until": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(job.ended + settings.keep_minutes * 60))}
 
-    def give(video: Video, number: int = 0) -> FileResponse:
+    def give(video: Video, number: int = 0) -> Response:
         path = Path(video.files[number])
-        return FileResponse(path, filename=path.name, headers={
+        answer = FileResponse(path, filename=path.name, headers={
             "X-Video-Source": video.source, "X-Credits-Used": str(video.credits)})
+        if not os.environ.get("K_SERVICE"):
+            return answer
+        # Google Cloud Run (which sets this name) refuses an answer over 32 MiB, unless it comes in pieces with no length said first.
+        told = {name: value for name, value in answer.headers.items() if name not in ("content-length", "accept-ranges")}
+        return StreamingResponse(_pieces(path), headers=told, media_type=answer.media_type)
 
     def find(id: str) -> Job:
         job = jobs.all.get(id)
