@@ -1,0 +1,29 @@
+name: What the image gives on a small host
+
+# By hand. The published image with the processor and memory of Render's and Railway's small plans, asked for sixteen public videos.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hosted:
+    name: ${{ matrix.cpus }} processors, ${{ matrix.memory }}, ${{ matrix.key && 'with a key' || 'no key' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {cpus: "0.1", memory: 512m, key: true}
+          - {cpus: "0.5", memory: 512m, key: true}
+          - {cpus: "2", memory: 1g, key: true}
+          - {cpus: "0.5", memory: 512m, key: false}
+          - {cpus: "2", memory: 1g, key: false}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 tests/hosted.py ${{ matrix.cpus }} ${{ matrix.memory }}
+        env:
+          SUPRSONIC_API_KEY: ${{ matrix.key && secrets.SUPRSONIC_API_KEY || '' }}
